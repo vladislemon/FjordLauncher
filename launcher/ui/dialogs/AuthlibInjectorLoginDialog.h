@@ -38,6 +38,8 @@ class AuthlibInjectorLoginDialog : public QDialog {
 
     static MinecraftAccountPtr newAccount(QWidget* parent, QString message);
 
+    static MinecraftAccountPtr newVladislemonAccount(QWidget* parent);
+
    private:
     explicit AuthlibInjectorLoginDialog(QWidget* parent = 0);
 

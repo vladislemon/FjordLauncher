@@ -157,6 +157,18 @@ void AccountListPage::on_actionAddAuthlibInjector_triggered()
     }
 }
 
+void AccountListPage::on_actionAddVladislemon_triggered()
+{
+    MinecraftAccountPtr account = AuthlibInjectorLoginDialog::newVladislemonAccount(this);
+
+    if (account) {
+        m_accounts->addAccount(account);
+        if (m_accounts->count() == 1) {
+            m_accounts->setDefaultAccount(account);
+        }
+    }
+}
+
 void AccountListPage::on_actionAddMicrosoft_triggered()
 {
     auto account = MSALoginDialog::newAccount(this);

@@ -53,6 +53,7 @@
     <bool>false</bool>
    </attribute>
    <addaction name="actionAddMicrosoft"/>
+   <addaction name="actionAddVladislemon"/>
    <addaction name="actionAddAuthlibInjector"/>
    <addaction name="actionAddOffline"/>
    <addaction name="actionRefresh"/>
@@ -88,6 +89,11 @@
   <action name="actionAddMicrosoft">
    <property name="text">
     <string>&amp;Add Microsoft</string>
+   </property>
+  </action>
+  <action name="actionAddVladislemon">
+   <property name="text">
+    <string>Add mc.vladislemon.net</string>
    </property>
   </action>
   <action name="actionAddAuthlibInjector">

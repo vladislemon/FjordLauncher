@@ -25,6 +25,8 @@
 
 #include <QtWidgets/QPushButton>
 
+#define VLADISLEMON_URL "https://mc.vladislemon.net/authlib-injector"
+
 AuthlibInjectorLoginDialog::AuthlibInjectorLoginDialog(QWidget* parent) : QDialog(parent), ui(new Ui::AuthlibInjectorLoginDialog)
 {
     ui->setupUi(this);
@@ -94,17 +96,19 @@ void AuthlibInjectorLoginDialog::accept()
     ui->errorMessage->setVisible(false);
     auto fixedAuthlibInjectorUrl = AuthlibInjectorLoginDialog::fixUrl(ui->authlibInjectorTextBox->text());
 
-    auto response = CustomMessageBox::selectable(this, QObject::tr("Confirm account creation"),
-                                                 QObject::tr("Warning: you are about to send the username and password you entered to an "
-                                                             "unofficial, third-party authentication server:\n"
-                                                             "%1\n\n"
-                                                             "Never use your Mojang or Microsoft password for a third-party account!\n\n"
-                                                             "Are you sure you want to proceed?")
-                                                     .arg(fixedAuthlibInjectorUrl),
-                                                 QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
-                        ->exec();
-    if (response != QMessageBox::Yes)
-        return;
+    if (!comparesEqual(fixedAuthlibInjectorUrl, VLADISLEMON_URL)) {
+        auto response = CustomMessageBox::selectable(this, QObject::tr("Confirm account creation"),
+                                                     QObject::tr("Warning: you are about to send the username and password you entered to an "
+                                                                 "unofficial, third-party authentication server:\n"
+                                                                 "%1\n\n"
+                                                                 "Never use your Mojang or Microsoft password for a third-party account!\n\n"
+                                                                 "Are you sure you want to proceed?")
+                                                         .arg(fixedAuthlibInjectorUrl),
+                                                     QMessageBox::Warning, QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+                            ->exec();
+        if (response != QMessageBox::Yes)
+            return;
+    }
 
     setUserInputsEnabled(false);
     ui->loadingLabel->setVisible(true);
@@ -199,6 +203,18 @@ MinecraftAccountPtr AuthlibInjectorLoginDialog::newAccount(QWidget* parent, QStr
 {
     AuthlibInjectorLoginDialog dlg(parent);
     dlg.ui->label->setText(msg);
+    if (dlg.exec() == QDialog::Accepted) {
+        return dlg.m_account;
+    }
+    return nullptr;
+}
+
+MinecraftAccountPtr AuthlibInjectorLoginDialog::newVladislemonAccount(QWidget* parent)
+{
+    AuthlibInjectorLoginDialog dlg(parent);
+    dlg.ui->label->setText("If you don't have an account, contact @vladislemon (Discord, Telegram)");
+    dlg.ui->authlibInjectorTextBox->setText(VLADISLEMON_URL);
+    dlg.ui->authlibInjectorTextBox->setDisabled(true);
     if (dlg.exec() == QDialog::Accepted) {
         return dlg.m_account;
     }
